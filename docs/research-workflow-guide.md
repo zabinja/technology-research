@@ -26,13 +26,18 @@ No manual copy-pasting. No hallucinated content — everything is grounded in re
 
 ## Before You Start
 
-You need three things:
+You need four things:
 
 | Requirement | Where to get it |
 |---|---|
 | Claude Code installed | [claude.ai/code](https://claude.ai/code) |
 | A Google account | [google.com](https://google.com) — free tier is fine to start |
 | NotebookLM access | [notebooklm.google.com](https://notebooklm.google.com) — free, sign in with Google |
+| Python 3.10+ | [python.org](https://python.org) — required for the NotebookLM API library |
+
+The NotebookLM skill in Claude Code is powered by **notebooklm-py**, an open-source Python library that wraps NotebookLM's API. You'll install this in Step 2.
+
+> **Note:** notebooklm-py uses undocumented Google APIs. It is unofficial, not affiliated with Google, and APIs may change without notice. It's well-suited for personal projects and research pipelines.
 
 ---
 
@@ -47,7 +52,38 @@ You need three things:
 
 ---
 
-## Step 2 — Install the YouTube Search Skill in Claude Code
+## Step 2 — Install notebooklm-py and the NotebookLM Skill
+
+The NotebookLM skill is powered by **[notebooklm-py](https://github.com/teng-lin/notebooklm-py)**, an open-source Python library. You install the library first, then it installs the Claude Code skill for you.
+
+**2a — Install the library with browser support:**
+
+```bash
+pip install "notebooklm-py[browser]"
+playwright install chromium
+```
+
+The `[browser]` extra and Playwright are required for the first-time Google login step.
+
+**2b — Install the Claude Code skill:**
+
+```bash
+notebooklm skill install
+```
+
+This command registers the NotebookLM skill with Claude Code automatically. You do not need to find or copy any skill files manually.
+
+**2c — Authenticate with your Google account:**
+
+The first time you run a NotebookLM command, a Chromium browser window will open and ask you to sign in to Google. Sign in with the same account you use for NotebookLM. This is a one-time step — your session is saved after that.
+
+**Test it:** Open Claude Code and ask: *"What can the NotebookLM skill do for me?"*
+
+It will describe its capabilities — this confirms the skill loaded correctly.
+
+---
+
+## Step 3 — Install the YouTube Search Skill in Claude Code
 
 The YouTube Search skill lets Claude Code search YouTube programmatically and return structured results (title, creator, views, duration, date).
 
@@ -55,26 +91,11 @@ The YouTube Search skill lets Claude Code search YouTube programmatically and re
 2. Type `/plugin` and press Enter
 3. In the search bar, type **youtube search**
 4. Click Install on the YouTube Search skill
-5. Claude Code will prompt you to restart — type `/exit` and reopen Claude Code
+5. Restart Claude Code when prompted (`/exit`, then reopen)
 
 **Test it:** Ask Claude Code: *"Search YouTube for 5 videos about AI research tools"*
 
 You should see a structured list with titles, creators, and view counts. If you see results, the skill is working.
-
----
-
-## Step 3 — Install the NotebookLM Skill in Claude Code
-
-The NotebookLM skill connects Claude Code to NotebookLM's API, letting it upload sources, trigger analysis, and pull back deliverables automatically.
-
-1. In Claude Code, type `/plugin` and press Enter
-2. Search for **notebooklm**
-3. Click Install on the NotebookLM skill
-4. Restart Claude Code when prompted (`/exit`, then reopen)
-
-**After restarting**, ask Claude Code: *"What can the NotebookLM skill do for me?"*
-
-It will describe its capabilities — this confirms the skill loaded correctly.
 
 ---
 
@@ -188,7 +209,10 @@ You can push PDFs, web URLs, or pasted text to NotebookLM instead of videos:
 ## Troubleshooting
 
 **The skill isn't triggering**
-Try being explicit: *"I want to use the YouTube search skill to..."* If it still doesn't trigger, type `/plugin` and verify both skills show as installed.
+Try being explicit: *"I want to use the YouTube search skill to..."* If it still doesn't trigger, verify the notebooklm-py skill installed correctly by running `notebooklm skill install` again in your terminal.
+
+**The Google login window doesn't appear / authentication fails**
+Make sure you installed with `pip install "notebooklm-py[browser]"` (note the `[browser]` extra) and ran `playwright install chromium`. Without these, the auth flow can't open a browser window.
 
 **NotebookLM returns no results**
 Check that the video URLs were actually pushed. Ask Claude Code: *"Show me what sources were uploaded to NotebookLM."* If the notebook is empty, the push step may have failed — ask Claude Code to retry.
@@ -219,4 +243,4 @@ Extend:          chain with PowerPoint skill, save to files, use docs instead of
 
 ---
 
-*Guide written March 2026. Based on docs in this repository: `ClaudeCode-NotebookLM.md`, `ClaudeCodeSkillCreator-ReferenceDoc.md`, and `agent-skills-concept.md`.*
+*Guide written March 2026. Based on docs in this repository: `ClaudeCode-NotebookLM.md`, `ClaudeCodeSkillCreator-ReferenceDoc.md`, and `agent-skills-concept.md`. NotebookLM API library: [teng-lin/notebooklm-py](https://github.com/teng-lin/notebooklm-py).*
